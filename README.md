@@ -1,6 +1,6 @@
 # Omnibear
 
-[![Node.js CI](https://github.com/omnibear/omnibear/actions/workflows/ci.yaml/badge.svg)](https://github.com/omnibear/omnibear/actions/workflows/ci.yaml)
+[![Node.js CI](https://github.com/omnibear/omnibear/actions/workflows/ci.yaml/badge.svg)](https://github.com/omnibear/omnibear/actions/workflows/ci.yaml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/omnibear/omnibear/badge)](https://scorecard.dev/viewer/?uri=github.com/omnibear/omnibear) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17272/badge)](https://www.bestpractices.dev/projects/17272)
 
 Omnibear is a Micropub client browser extension for posting to your website. For general usage information and documentation, see https://omnibear.com.
 
