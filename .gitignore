@@ -37,3 +37,6 @@ web-ext.config.ts
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Coverage
+/coverage

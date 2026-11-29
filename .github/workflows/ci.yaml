@@ -22,6 +22,30 @@ jobs:
           cache: "npm"
       - run: npm ci
       - run: npm run check
-      - run: npm run test:unit
+      - run: npm run test:unit:coverage
       - run: npm run build
       - run: npm run build:firefox
+      - name: Upload coverage artifact
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report-javascript
+          path: coverage/cobertura-coverage.xml
+
+  upload-coverage-javascript:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      code-quality: write
+    steps:
+      - name: Download coverage artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-report-javascript
+      - uses: actions/upload-code-coverage@v1
+        with:
+          file: cobertura-coverage.xml
+          language: JavaScript
+          label: code-coverage-agent
