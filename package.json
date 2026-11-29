@@ -19,6 +19,7 @@
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "vitest --run",
     "test:unit:watch": "vitest",
+    "test:unit:coverage": "vitest --run --coverage",
     "test:e2e": "playwright test",
     "prepare": "husky"
   },
@@ -44,6 +45,7 @@
     "@types/chrome": "^0.2.2",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.1.0",
+    "@vitest/coverage-v8": "^4.1.12",
     "@webext-core/fake-browser": "^2.0.1",
     "eslint": "^10.4.0",
     "globals": "^17.3.0",
