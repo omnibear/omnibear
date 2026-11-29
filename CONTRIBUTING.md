@@ -97,6 +97,7 @@ The `src/util` folder contains various files that potentially can be used in mul
 
 Unit tests should be written in a \*.test.js file next to the file that it is testing.
 Please ensure all unit tests are passing before requesting PR reviews.
+New code should include appropriate tests.
 
 ### Types
 
@@ -139,13 +140,8 @@ See [WXT Publishing Docs](https://wxt.dev/guide/essentials/publishing.html) for 
 ```bash
 npx wxt submit --dry-run \
     --firefox-zip dist/omnibear-${VERSION}-firefox.zip --firefox-sources-zip dist/omnibear-${VERSION}-sources.zip \
-    --edge-zip dist/omnibear-${VERSION}-chrome.zip
-```
-
-When set up, add Chrome
-
-```bash
     --chrome-zip dist/omnibear-${VERSION}-chrome.zip \
+    --edge-zip dist/omnibear-${VERSION}-chrome.zip
 ```
 
 Replace `${VERSION}` with your desired version, or set it as an environment variable before running the command:
