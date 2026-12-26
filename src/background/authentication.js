@@ -91,24 +91,24 @@ export async function storeChannels(config) {
 	const channels = config?.channels;
 	info("Channels retrieved", channels);
 
-const validChannels = Array.isArray(channels) ? channels : [];
-if (!Array.isArray(channels)) {
-	warning(`Channels not in array format. Saving as empty array.`);
-}
-await storage.set({ channels: validChannels });
+	const validChannels = Array.isArray(channels) ? channels : [];
+	if (!Array.isArray(channels)) {
+		warning(`Channels not in array format. Saving as empty array.`);
+	}
+	await storage.set({ channels: validChannels });
 
-const { draft } = await storage.get(["draft"]);
-if (draft?.channels?.length) {
-	const validUids = new Set(validChannels.map((channel) => channel.uid));
-	await storage.set({
-		draft: {
-			...draft,
-			channels: draft.channels.filter((uid) => validUids.has(uid)),
-		},
-	});
-}
+	const { draft } = await storage.get(["draft"]);
+	if (draft?.channels?.length) {
+		const validUids = new Set(validChannels.map((channel) => channel.uid));
+		await storage.set({
+			draft: {
+				...draft,
+				channels: draft.channels.filter((uid) => validUids.has(uid)),
+			},
+		});
 	}
 }
+
 /**
  * @returns {Promise<MicropubConfig>}
  */

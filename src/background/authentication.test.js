@@ -214,7 +214,7 @@ describe("authentication config queries", () => {
 		);
 	});
 
-it("stores channels from config response", async () => {
+	it("stores channels from config response", async () => {
 		await storeChannels({
 			channels: [{ uid: "channel-1", name: "Channel 1" }],
 		});
