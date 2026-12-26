@@ -13,6 +13,7 @@ import {
 	fetchMicropubConfig,
 	storeSyndicationTargets,
 	storePostTypes,
+	storeChannels,
 } from "./authentication.js";
 import {
 	info,
@@ -23,7 +24,7 @@ import {
 	logBasedOnLevel,
 } from "../util/log.js";
 /** @import { Browser } from "wxt/browser"; */
-/** @import { SelectedEntry } from "../omnibear.d.ts"; */
+/** @import { ContextEntry } from "../omnibear.d.ts"; */
 
 export default function main() {
 	setContext("background");
@@ -89,8 +90,8 @@ export default function main() {
 	/**
 	 *
 	 * @param {number | undefined} pageTabId Tab ID of the focused tag
-	 * @param {*} pageEntry
-	 * @param {*} itemEntry
+	 * @param {ContextEntry | null} pageEntry
+	 * @param {ContextEntry | null} itemEntry
 	 */
 	async function updateFocusedWindow(pageTabId, pageEntry, itemEntry = null) {
 		await storage.set({
@@ -112,7 +113,7 @@ export default function main() {
 
 	/**
 	 *
-	 * @param {SelectedEntry | null} [itemEntry]
+	 * @param {ContextEntry | null} [itemEntry]
 	 */
 	async function selectEntry(itemEntry = null) {
 		await storage.set({
@@ -167,6 +168,9 @@ export default function main() {
 			});
 			await runAuthStep("processing post types", async () => {
 				await storePostTypes(config);
+			});
+			await runAuthStep("processing channels", async () => {
+				await storeChannels(config);
 			});
 			await sendAuthStatusUpdate(`Authentication complete.`, tabId);
 			browser.tabs.remove(tabId);

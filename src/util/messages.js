@@ -2,13 +2,13 @@ import browser, { browserContextInvalid } from "../browser.js";
 import { MESSAGE_ACTIONS } from "../constants.js";
 import { info } from "./log.js";
 
-/** @import { SelectedEntry } from '../omnibear.d.ts' */
+/** @import { ContextEntry } from '../omnibear.d.ts' */
 /** @import { LogEntry } from './log.js' */
 
 /**
  * Indicates that the user has focused on a particular page or selected an entry.
- * @param {SelectedEntry} pageEntry Entry describing current page
- * @param {SelectedEntry | null} selectedEntry Entry selected by right click context menu
+ * @param {ContextEntry} pageEntry Entry describing current page
+ * @param {ContextEntry | null} selectedEntry Entry selected by right click context menu
  */
 export function sendFocusMessage(pageEntry, selectedEntry) {
 	info("Sending focus message", { pageEntry, selectedEntry });
@@ -25,7 +25,7 @@ export function sendClearEntryMessage() {
 /**
  * Identifies a particular entry on the page as selected, called when the right click menu opens.
  *
- * @param {SelectedEntry} selectedEntry
+ * @param {ContextEntry} selectedEntry
  */
 export function sendSelectEntryMessage(selectedEntry) {
 	info("Sending select entry message", { selectedEntry });

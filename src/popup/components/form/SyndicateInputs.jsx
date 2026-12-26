@@ -55,8 +55,8 @@ export default function SyndicateInputs({
  * Render a single syndication target option
  * @param {object} props
  * @param {MicropubSyndicationTarget} props.option
- * @param {boolean} props.isChecked
- * @param {boolean} props.isDisabled
+ * @param {boolean} [props.isChecked]
+ * @param {boolean} [props.isDisabled]
  * @param {(uid: string, isChecked: boolean) => void} props.onToggle
  * @returns
  */

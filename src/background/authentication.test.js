@@ -38,6 +38,7 @@ import {
 	fetchMicropubConfig,
 	storePostTypes,
 	storeSyndicationTargets,
+	storeChannels,
 } from "./authentication.js";
 import browser from "../browser.js";
 import micropub from "../util/micropub.js";
@@ -210,6 +211,35 @@ describe("authentication config queries", () => {
 		expect(storage.set).toHaveBeenCalledWith({ postTypes: [] });
 		expect(warning).toHaveBeenCalledWith(
 			"Post types not in array format. Saving as empty array.",
+		);
+	});
+
+	it("stores channels from config response", async () => {
+		await storeChannels({
+			channels: [{ uid: "channel-1", name: "Channel 1" }],
+		});
+
+		expect(micropub.query).not.toHaveBeenCalled();
+		expect(storage.set).toHaveBeenCalledWith({
+			channels: [{ uid: "channel-1", name: "Channel 1" }],
+		});
+	});
+
+	it("stores empty channels when config value is not an array", async () => {
+		await storeChannels({ channels: "not-an-array" });
+
+		expect(storage.set).toHaveBeenCalledWith({ channels: [] });
+		expect(warning).toHaveBeenCalledWith(
+			"Channels not in array format. Saving as empty array.",
+		);
+	});
+
+	it("stores empty channels when no value found", async () => {
+		await storeChannels({});
+
+		expect(storage.set).toHaveBeenCalledWith({ channels: [] });
+		expect(warning).toHaveBeenCalledWith(
+			"Channels not in array format. Saving as empty array.",
 		);
 	});
 });

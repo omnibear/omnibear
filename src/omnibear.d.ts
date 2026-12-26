@@ -1,12 +1,20 @@
-import { createEmptyDraft } from "./util/draft.js";
-import { createDraftState } from "./popup/context/draftContext.js";
-
-export interface SelectedEntry {
-  type: "page" | "item" | "link" | string;
+/** An entry on the page that the user is interacting with */
+export interface ContextEntry {
+  type?: "page" | "item" | "link" | string;
+  /** Url of the entry */
   url: string;
-  title: string;
+  /** Article title if available */
+  title?: string;
   /** Whether the page supports webmentions */
   webmention?: boolean;
+}
+
+/** Dropdown option for selecting reply context */
+export interface EntryOption extends ContextEntry {
+  /** Description of the option */
+  name: string;
+  /** If the option should be disabled */
+  isDisabled?: boolean;
 }
 
 /**
@@ -41,7 +49,17 @@ export interface MicropubSyndicationTargetsResponse {
   "syndicate-to": MicropubSyndicationTarget[];
 }
 
-export type Entry = ReturnType<typeof createEmptyDraft>;
-export type Entity = ReturnType<
-  ReturnType<typeof createDraftState>["getEntity"]
->;
+export interface DraftEntry {
+  title: string;
+  content: string;
+  category: string[];
+  slug: string;
+  syndicateTo: string[];
+  channels: string[];
+  type: string | null;
+}
+
+export interface AliasSettings {
+  slug: string;
+  syndicateTo: string;
+}

@@ -5,8 +5,11 @@ import WebmentionSvg from "../svg/Webmention";
 import { BOOKMARK, LIKE, REPOST } from "../../../constants";
 import storage from "../../../util/storage";
 
+/** @import {ContextEntry, EntryOption} from "../../../omnibear" */
+
 async function loadOptions() {
   const { pageEntry = {} } = await storage.get(["pageEntry"]);
+  /** @type {EntryOption[]} */
   const options = [
     {
       name: "Current page",
@@ -38,11 +41,11 @@ async function loadOptions() {
 export default function UrlSelector() {
   const publish = useContext(publishContext);
   const [isOpen, setIsOpen] = useState(false);
-  const [options, setOptions] = useState([]);
+  const [options, setOptions] = useState(/** @type {EntryOption[]} */ ([]));
   const [supportsWebmention, setSupportsWebmention] = useState(false);
 
-  useEffect(async () => {
-    setOptions(await loadOptions());
+  useEffect(() => {
+    loadOptions().then(setOptions);
   }, []);
 
   const toggle = () => {
@@ -53,16 +56,21 @@ export default function UrlSelector() {
     setIsOpen(false);
   }, []);
 
-  const selectEntry = (entry, initialLoad) => {
+  /**
+   *
+   * @param {EntryOption} [entry]
+   * @param {boolean} [initialLoad]
+   */
+  const selectEntry = (entry, initialLoad = false) => {
     setIsOpen(false);
-    setSupportsWebmention(entry.webmention); // ?
+    setSupportsWebmention(entry?.webmention || false); // ?
     publish.setSelectedEntry(entry, initialLoad);
   };
 
   useEffect(() => {
     if (options.length === 0) {
       console.log("No options available");
-    } else if (options[1].isDisabled) {
+    } else if (options[1]?.isDisabled) {
       selectEntry(options[0], true);
     } else {
       selectEntry(options[1], true);
@@ -133,6 +141,15 @@ export default function UrlSelector() {
   );
 }
 
+/**
+ *
+ * @param {object} params
+ * @param {EntryOption} params.option
+ * @param {boolean} params.isOpen
+ * @param {boolean} params.isActive
+ * @param {Function} params.onClick
+ * @returns
+ */
 function UrlOption({ option, isOpen, isActive, onClick }) {
   return (
     <button
