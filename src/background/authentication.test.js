@@ -214,14 +214,14 @@ describe("authentication config queries", () => {
 		);
 	});
 
-	it("stores channels from config response", async () => {
+it("stores channels from config response", async () => {
 		await storeChannels({
-			channels: [{ id: "channel-1", name: "Channel 1" }],
+			channels: [{ uid: "channel-1", name: "Channel 1" }],
 		});
 
 		expect(micropub.query).not.toHaveBeenCalled();
 		expect(storage.set).toHaveBeenCalledWith({
-			channels: [{ id: "channel-1", name: "Channel 1" }],
+			channels: [{ uid: "channel-1", name: "Channel 1" }],
 		});
 	});
 

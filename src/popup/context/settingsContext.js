@@ -116,7 +116,7 @@ export function createSettingsState() {
 	});
 
 	/**
-	 * Add a character to the the reacji shortcut list
+	 * Add a character to the reacji shortcut list
 	 * @param {string} value
 	 */
 	function addReacji(value) {
