@@ -23,13 +23,16 @@ import { info, warning, error } from "../../util/log";
 import { sanitizeMicropubError } from "../../util/utils";
 import { getParamFromUrl } from "../../util/url";
 import storage from "../../util/storage";
-/** @import {Entry} from "../../omnibear.d.ts" */
+
+/** @import {ContextEntry} from "../../omnibear.d.ts" */
 
 export function createPublishState() {
 	const viewType = signal(_determineInitialView());
 	const currentPageUrl = signal();
 	const currentItemUrl = signal();
-	const selectedEntry = signal(/** @type {Entry | undefined} */ (undefined));
+	const selectedEntry = signal(
+		/** @type {ContextEntry | undefined} */ (undefined),
+	);
 	const isSending = signal();
 	const flashMessage = signal(null);
 
@@ -70,15 +73,15 @@ export function createPublishState() {
 
 	/**
 	 *
-	 * @param {Entry} entry
-	 * @param {boolean} preserveDraftTitle
+	 * @param {ContextEntry} [entry]
+	 * @param {boolean} [preserveDraftTitle]
 	 */
 	function setSelectedEntry(entry, preserveDraftTitle) {
 		batch(() => {
 			selectedEntry.value = entry;
 			const preserveTitle = preserveDraftTitle && draftState.title.value;
 			if (!preserveTitle && viewType.value === BOOKMARK) {
-				draftState.title.value = entry.title;
+				draftState.title.value = entry?.title ?? "";
 			}
 		});
 	}
