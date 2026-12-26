@@ -142,7 +142,5 @@ export function postRepost(url) {
 }
 
 function generateAuthSecret() {
-	return (
-		"very-secret-omnibear-state-" + Math.random().toString(36).substring(2, 15)
-	);
+	return crypto.randomUUID();
 }
