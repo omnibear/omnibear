@@ -79,8 +79,8 @@ export default function NoteForm() {
       </div>
       <SyndicateInputs
         options={settings.syndicateOptions.value}
-        selected={draft.syndicateList.value}
-        onUpdate={(updatedList) => (draft.syndicateList.value = updatedList)}
+        selected={draft.syndicateTo.value}
+        onUpdate={(updatedList) => (draft.syndicateTo.value = updatedList)}
         isDisabled={isLoading}
       />
       <ChannelInputs

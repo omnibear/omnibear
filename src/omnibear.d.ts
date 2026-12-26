@@ -49,22 +49,12 @@ export interface MicropubSyndicationTargetsResponse {
   "syndicate-to": MicropubSyndicationTarget[];
 }
 
-export interface Entry {
+export interface DraftEntry {
   title: string;
   content: string;
   category: string[];
   slug: string;
   syndicateTo: string[];
-  channels: string[];
-  type: string | null;
-}
-
-export interface DraftEntity {
-  title: string;
-  content: string;
-  tagsArray: string[];
-  slug: string;
-  syndicateList: string[];
   channels: string[];
   type: string | null;
 }

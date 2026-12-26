@@ -4,7 +4,7 @@ import { createEmptyDraft, getDraft, saveDraft } from "../../util/draft";
 import { generateSlug } from "../../util/utils";
 import { settingsState } from "./settingsContext";
 
-/** @import {Entry, DraftEntity} from "../../omnibear.d.ts" */
+/** @import {DraftEntry} from "../../omnibear.d.ts" */
 
 export function createDraftState() {
 	const defaultDraft = createEmptyDraft();
@@ -15,7 +15,7 @@ export function createDraftState() {
 	const slug = signal(defaultDraft.slug);
 	const isSlugModified = signal(false);
 	const type = signal(/** @type {string | null} */ (defaultDraft.type));
-	const syndicateList = signal(
+	const syndicateTo = signal(
 		/** @type {string[]} */ (defaultDraft.syndicateTo),
 	);
 	const channels = signal(
@@ -32,14 +32,14 @@ export function createDraftState() {
 
 	/**
 	 *
-	 * @param {Entry} draft
+	 * @param {DraftEntry} draft
 	 */
 	function setValuesFromDraft(draft) {
 		title.value = draft.title;
 		content.value = draft.content;
 		tags.value = draft.category?.join(", ");
 		slug.value = draft.slug;
-		syndicateList.value = draft.syndicateTo;
+		syndicateTo.value = draft.syndicateTo;
 		channels.value = draft.channels;
 		type.value = draft.type;
 		isSlugModified.value = Boolean(slug.value);
@@ -60,7 +60,7 @@ export function createDraftState() {
 			content: content.value,
 			category: tagsArray.value,
 			slug: isSlugModified.value ? slug.value : "",
-			syndicateTo: syndicateList.value,
+			syndicateTo: syndicateTo.value,
 			channels: channels.value,
 			type: type.value,
 		});
@@ -84,15 +84,15 @@ export function createDraftState() {
 		});
 	}
 
-	/** @returns {DraftEntity} The current draft as a DraftEntity */
+	/** @returns {DraftEntry} */
 	function getEntity() {
 		const entity = {
 			type: type.value,
 			title: title.value,
 			content: content.value,
-			tagsArray: tagsArray.value,
+			category: tagsArray.value,
 			slug: slug.value,
-			syndicateList: syndicateList.value,
+			syndicateTo: syndicateTo.value,
 			channels: channels.value,
 		};
 
@@ -110,7 +110,7 @@ export function createDraftState() {
 		tagsArray,
 		slug,
 		type,
-		syndicateList,
+		syndicateTo,
 		channels,
 		isEmpty,
 		setSlug,

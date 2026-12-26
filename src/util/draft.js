@@ -1,9 +1,9 @@
 import storage from "./storage";
 
-/** @import {Entry} from "../omnibear.d.ts" */
+/** @import {DraftEntry} from "../omnibear.d.ts" */
 
 /**
- * @returns {Entry}
+ * @returns {DraftEntry}
  */
 export function createEmptyDraft() {
 	return {
@@ -16,7 +16,9 @@ export function createEmptyDraft() {
 		type: null,
 	};
 }
-const KEYS = /** @type {Array<keyof Entry>}	*/ (Object.keys(createEmptyDraft()));
+const KEYS = /** @type {Array<keyof DraftEntry>}	*/ (
+	Object.keys(createEmptyDraft())
+);
 
 export async function getDraft() {
 	const { draft } = await storage.get(["draft"]);
@@ -25,7 +27,7 @@ export async function getDraft() {
 
 /**
  * Saves the draft post to storage
- * @param {Entry} draft Draft post to save
+ * @param {DraftEntry} draft Draft post to save
  */
 export async function saveDraft(draft) {
 	const clean = {};

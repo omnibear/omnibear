@@ -2,7 +2,7 @@ import Micropub from "micropub-helper";
 import storage from "./storage";
 import { AUTH_SUCCESS_URL } from "../constants";
 
-/** @import {AliasSettings, DraftEntity} from "../omnibear.d.ts" */
+/** @import {AliasSettings, DraftEntry} from "../omnibear.d.ts" */
 
 const micropub = new Micropub({
 	clientId: "https://omnibear.com/client_id.json",
@@ -52,7 +52,7 @@ storage
 
 /**
  *
- * @param {DraftEntity} entry The entry to post as a reply
+ * @param {DraftEntry} entry The entry to post as a reply
  * @param {AliasSettings} aliases Micropub alias settings
  * @returns Promise of post URL on post success
  */
@@ -61,9 +61,9 @@ export function postNote(entry, aliases) {
 		{
 			h: "entry",
 			content: entry.content,
-			category: entry.tagsArray,
+			category: entry.category,
 			[aliases.slug]: entry.slug,
-			[aliases.syndicateTo]: entry.syndicateList,
+			[aliases.syndicateTo]: entry.syndicateTo,
 			"mp-channel": entry.channels,
 		},
 		"form",
@@ -72,7 +72,7 @@ export function postNote(entry, aliases) {
 
 /**
  *
- * @param {DraftEntity} entry The entry to post as a reply
+ * @param {DraftEntry} entry The entry to post as a reply
  * @param {String} url URL to reply to
  * @param {AliasSettings} aliases Micropub alias settings
  * @returns Promise of post URL on post success
@@ -83,9 +83,9 @@ export function postReply(entry, url, aliases) {
 			h: "entry",
 			"in-reply-to": url,
 			content: entry.content,
-			category: entry.tagsArray,
+			category: entry.category,
 			[aliases.slug]: entry.slug,
-			[aliases.syndicateTo]: entry.syndicateList,
+			[aliases.syndicateTo]: entry.syndicateTo,
 			"mp-channel": entry.channels,
 		},
 		"form",
@@ -94,7 +94,7 @@ export function postReply(entry, url, aliases) {
 
 /**
  *
- * @param {DraftEntity} entry The entry to post as a bookmark
+ * @param {DraftEntry} entry The entry to post as a bookmark
  * @param {String} url URL to bookmark
  * @param {AliasSettings} aliases Micropub alias settings
  * @returns Promise of post URL on post success
@@ -106,9 +106,9 @@ export function postBookmark(entry, url, aliases) {
 			"bookmark-of": url,
 			name: entry.title,
 			content: entry.content,
-			category: entry.tagsArray,
+			category: entry.category,
 			[aliases.slug]: entry.slug,
-			[aliases.syndicateTo]: entry.syndicateList,
+			[aliases.syndicateTo]: entry.syndicateTo,
 			"mp-channel": entry.channels,
 		},
 		"form",
