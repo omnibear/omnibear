@@ -85,6 +85,20 @@ export async function storePostTypes(config) {
 }
 
 /**
+ * @param {MicropubConfig} config
+ */
+export async function storeChannels(config) {
+	const channels = config?.channels;
+	info("Channels retrieved", channels);
+
+	if (Array.isArray(channels)) {
+		await storage.set({ channels });
+	} else {
+		warning(`Channels not in array format. Saving as empty array.`);
+		await storage.set({ channels: [] });
+	}
+}
+/**
  * @returns {Promise<MicropubConfig>}
  */
 export async function fetchMicropubConfig() {

@@ -4,6 +4,7 @@ import { draftContext } from "../../context/draftContext";
 import { settingsContext } from "../../context/settingsContext";
 import QuickReplies from "./QuickReplies";
 import SyndicateInputs from "./SyndicateInputs";
+import ChannelInputs from "./ChannelInputs";
 import Message from "../Message";
 
 export default function NoteForm() {
@@ -80,6 +81,12 @@ export default function NoteForm() {
         options={settings.syndicateOptions.value}
         selected={draft.syndicateList.value}
         onUpdate={(updatedList) => (draft.syndicateList.value = updatedList)}
+        isDisabled={isLoading}
+      />
+      <ChannelInputs
+        options={settings.channelOptions.value}
+        selected={draft.channels.value}
+        onUpdate={(updatedList) => (draft.channels.value = updatedList)}
         isDisabled={isLoading}
       />
       {publish.flashMessage.value ? (

@@ -13,6 +13,7 @@ import {
 	fetchMicropubConfig,
 	storeSyndicationTargets,
 	storePostTypes,
+	storeChannels,
 } from "./authentication.js";
 import {
 	info,
@@ -167,6 +168,9 @@ export default function main() {
 			});
 			await runAuthStep("processing post types", async () => {
 				await storePostTypes(config);
+			});
+			await runAuthStep("processing channels", async () => {
+				await storeChannels(config);
 			});
 			await sendAuthStatusUpdate(`Authentication complete.`, tabId);
 			browser.tabs.remove(tabId);

@@ -24,6 +24,7 @@ export function createSettingsState() {
 	const slugFieldName = signal("mp-slug");
 	const syndicateToFieldName = signal("mp-syndicate-to");
 	const syndicateOptions = signal([]);
+	const channelOptions = signal([]);
 	const postTypesOptions = signal(
 		/** @type {{type: string, name: string}[]} */ ([]),
 	);
@@ -54,40 +55,48 @@ export function createSettingsState() {
 		return map;
 	});
 
-	storage.get(["settings", "syndicateTo", "postTypes"]).then((storedValues) => {
-		if (storedValues.settings) {
-			/**
-			 *
-			 * @param {ReturnType<typeof signal<boolean>>} stateSignal
-			 * @param {boolean | undefined} storedValueToCheck
-			 */
-			function setStateFromStorage(stateSignal, storedValueToCheck) {
-				if (storedValueToCheck != undefined) {
-					stateSignal.value = storedValueToCheck;
+	storage
+		.get(["settings", "syndicateTo", "postTypes", "channels"])
+		.then((storedValues) => {
+			if (storedValues.settings) {
+				/**
+				 *
+				 * @param {ReturnType<typeof signal<boolean>>} stateSignal
+				 * @param {boolean | undefined} storedValueToCheck
+				 */
+				function setStateFromStorage(stateSignal, storedValueToCheck) {
+					if (storedValueToCheck != undefined) {
+						stateSignal.value = storedValueToCheck;
+					}
 				}
+				const storedSettings = storedValues.settings;
+				setStateFromStorage(
+					defaultToCurrentPage,
+					storedSettings.defaultToCurrentPage,
+				);
+				setStateFromStorage(autoSlug, storedSettings.autoSlug);
+				setStateFromStorage(
+					closeAfterPosting,
+					storedSettings.closeAfterPosting,
+				);
+				setStateFromStorage(debugLog, storedSettings.debugLog);
+				setStateFromStorage(reacji, storedSettings.reacji);
+				setStateFromStorage(slugFieldName, storedSettings.slugFieldName);
+				setStateFromStorage(
+					syndicateToFieldName,
+					storedSettings.syndicateToFieldName,
+				);
 			}
-			const storedSettings = storedValues.settings;
-			setStateFromStorage(
-				defaultToCurrentPage,
-				storedSettings.defaultToCurrentPage,
-			);
-			setStateFromStorage(autoSlug, storedSettings.autoSlug);
-			setStateFromStorage(closeAfterPosting, storedSettings.closeAfterPosting);
-			setStateFromStorage(debugLog, storedSettings.debugLog);
-			setStateFromStorage(reacji, storedSettings.reacji);
-			setStateFromStorage(slugFieldName, storedSettings.slugFieldName);
-			setStateFromStorage(
-				syndicateToFieldName,
-				storedSettings.syndicateToFieldName,
-			);
-		}
-		if (storedValues.syndicateTo) {
-			syndicateOptions.value = storedValues.syndicateTo;
-		}
-		if (storedValues.postTypes) {
-			postTypesOptions.value = storedValues.postTypes;
-		}
-	});
+			if (storedValues.syndicateTo) {
+				syndicateOptions.value = storedValues.syndicateTo;
+			}
+			if (storedValues.postTypes) {
+				postTypesOptions.value = storedValues.postTypes;
+			}
+			if (storedValues.channels) {
+				channelOptions.value = storedValues.channels;
+			}
+		});
 
 	effect(() => {
 		const settings = {
@@ -106,6 +115,10 @@ export function createSettingsState() {
 		storage.set({ syndicateTo: syndicateOptions.value });
 	});
 
+	/**
+	 * Add a character to the the reacji shortcut list
+	 * @param {string} value
+	 */
 	function addReacji(value) {
 		reacji.value = [...reacji.value, value.substr(0, MAX_LENGTH)];
 	}
@@ -120,6 +133,7 @@ export function createSettingsState() {
 		syndicateToFieldName,
 		addReacji,
 		syndicateOptions,
+		channelOptions,
 		postTypesOptions,
 		postTypesMap,
 		aliases,

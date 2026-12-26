@@ -2,7 +2,7 @@ import Micropub from "micropub-helper";
 import storage from "./storage";
 import { AUTH_SUCCESS_URL } from "../constants";
 
-/** @import {Entity} from "../omnibear.d.ts" */
+/** @import {AliasSettings, DraftEntity} from "../omnibear.d.ts" */
 
 const micropub = new Micropub({
 	clientId: "https://omnibear.com/client_id.json",
@@ -52,9 +52,9 @@ storage
 
 /**
  *
- * @param {Entity} entry
- * @param {*} aliases
- * @returns
+ * @param {DraftEntity} entry The entry to post as a reply
+ * @param {AliasSettings} aliases Micropub alias settings
+ * @returns Promise of post URL on post success
  */
 export function postNote(entry, aliases) {
 	return micropub.create(
@@ -64,11 +64,19 @@ export function postNote(entry, aliases) {
 			category: entry.tagsArray,
 			[aliases.slug]: entry.slug,
 			[aliases.syndicateTo]: entry.syndicateList,
+			"mp-channel": entry.channels,
 		},
 		"form",
 	);
 }
 
+/**
+ *
+ * @param {DraftEntity} entry The entry to post as a reply
+ * @param {String} url URL to reply to
+ * @param {AliasSettings} aliases Micropub alias settings
+ * @returns Promise of post URL on post success
+ */
 export function postReply(entry, url, aliases) {
 	return micropub.create(
 		{
@@ -78,11 +86,19 @@ export function postReply(entry, url, aliases) {
 			category: entry.tagsArray,
 			[aliases.slug]: entry.slug,
 			[aliases.syndicateTo]: entry.syndicateList,
+			"mp-channel": entry.channels,
 		},
 		"form",
 	);
 }
 
+/**
+ *
+ * @param {DraftEntity} entry The entry to post as a bookmark
+ * @param {String} url URL to bookmark
+ * @param {AliasSettings} aliases Micropub alias settings
+ * @returns Promise of post URL on post success
+ */
 export function postBookmark(entry, url, aliases) {
 	return micropub.create(
 		{
@@ -93,6 +109,7 @@ export function postBookmark(entry, url, aliases) {
 			category: entry.tagsArray,
 			[aliases.slug]: entry.slug,
 			[aliases.syndicateTo]: entry.syndicateList,
+			"mp-channel": entry.channels,
 		},
 		"form",
 	);

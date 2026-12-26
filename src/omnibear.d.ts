@@ -1,6 +1,3 @@
-import { createEmptyDraft } from "./util/draft.js";
-import { createDraftState } from "./popup/context/draftContext.js";
-
 export interface SelectedEntry {
   type: "page" | "item" | "link" | string;
   url: string;
@@ -41,7 +38,27 @@ export interface MicropubSyndicationTargetsResponse {
   "syndicate-to": MicropubSyndicationTarget[];
 }
 
-export type Entry = ReturnType<typeof createEmptyDraft>;
-export type Entity = ReturnType<
-  ReturnType<typeof createDraftState>["getEntity"]
->;
+export interface Entry {
+  title: string;
+  content: string;
+  category: string[];
+  slug: string;
+  syndicateTo: string[];
+  channels: string[];
+  type: string | null;
+}
+
+export interface DraftEntity {
+  title: string;
+  content: string;
+  tagsArray: string[];
+  slug: string;
+  syndicateList: string[];
+  channels: string[];
+  type: string | null;
+}
+
+export interface AliasSettings {
+  slug: string;
+  syndicateTo: string;
+}
