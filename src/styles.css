@@ -22,6 +22,8 @@
 	--red: hsl(0, 50%, 45%);
 	--red-light: hsl(0, 60%, 90%);
 
+	--gradient: linear-gradient(to right, hsl(20, 75%, 65%), hsl(45, 75%, 65%));
+
 	box-sizing: border-box;
 }
 
@@ -106,8 +108,13 @@ label {
 .checkbox > label {
 	color: var(--gray-30);
 	font-size: 1rem;
-	font-family: Jaldi;
+	font-family: Jaldi, sans-serif;
 	font-weight: normal;
+}
+
+/* Add padding to labels other than individual checkbox labels */
+:is(.label, label):not(.checkbox > label) {
+	margin-block: 1em 0.25em;
 }
 
 .l-main {
@@ -120,7 +127,7 @@ label {
 	min-height: 200px;
 }
 .l-main--tall {
-	height: 555px;
+	height: 600px;
 }
 .l-main__sidebar {
 	grid-column: 1 / 2;
@@ -133,9 +140,12 @@ label {
 	padding-bottom: 1.6rem;
 }
 .l-main__full {
+	display: flex;
+	flex-direction: column;
 	grid-column: 2 / 3;
 	grid-row: 1 / 2;
-	overflow: auto;
+	overflow: hidden;
+	background: var(--gradient);
 }
 .l-main__footer {
 	position: relative;
@@ -143,14 +153,6 @@ label {
 	grid-column: 1 / 3;
 	grid-row: 2 / 3;
 	z-index: 2;
-}
-
-.gradient-wrapper {
-	background-image: linear-gradient(
-		to right,
-		hsl(20, 75%, 65%),
-		hsl(45, 75%, 65%)
-	);
 }
 
 .side-nav {
@@ -267,9 +269,6 @@ a:active {
 	color: var(--red);
 }
 
-form {
-	margin-bottom: 1em;
-}
 form > * + *,
 fieldset > * + * {
 	margin-top: 1em;
@@ -277,11 +276,15 @@ fieldset > * + * {
 
 .container {
 	position: relative;
+	min-height: 0;
 	height: 100%;
 	padding: 0.5em 1em;
 	border-top-right-radius: 1em;
 	border-top-left-radius: 1em;
 	background: white;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
 }
 .container::before {
 	position: absolute;
@@ -293,8 +296,44 @@ fieldset > * + * {
 	border-radius: 1rem 1rem 0 0;
 	background-color: rgba(255, 255, 255, 0.3);
 }
+.container.text-center {
+	/* Like and repost pages don't want elements made full-width by flex */
+	display: block;
+}
 .container--full {
 	border-radius: 0;
+}
+.container--scrollable {
+	--scrollable-margin: 1rem;
+	overflow: auto;
+	/* Scroll container clips input box hover so add padding and negative margin to compensate */
+	padding-inline: 0.5rem;
+	margin-inline: -0.5rem;
+}
+/** Help make the edge of scrolling visible with a subtle gradient */
+.container--scrollable:before,
+.container--scrollable:after {
+	content: "";
+	display: block;
+	position: sticky;
+	height: var(--scrollable-margin, 1rem);
+}
+.container--scrollable:before {
+	top: 0;
+	margin-block-end: calc(var(--scrollable-margin, 1rem) * -1);
+	background: linear-gradient(
+		to top,
+		rgba(255, 255, 255, 0),
+		rgba(255, 255, 255, 1)
+	);
+}
+.container--scrollable:after {
+	bottom: 0;
+	background: linear-gradient(
+		to bottom,
+		rgba(255, 255, 255, 0),
+		rgba(255, 255, 255, 1)
+	);
 }
 
 .button:first-of-type {
@@ -468,6 +507,7 @@ fieldset > * + * {
 	transition: 0s height;
 	transition-delay: 0.3s;
 }
+.dropdown.is-open > .dropdown__drawer::before,
 .dropdown.is-open > .dropdown__drawer::after {
 	position: absolute;
 	top: 0;
@@ -475,11 +515,21 @@ fieldset > * + * {
 	bottom: 0;
 	left: 0;
 	content: "";
-	background-color: rgba(255, 255, 255, 0.3);
+}
+.dropdown.is-open > .dropdown__drawer::before {
+	/* backdrop blur */
+	background-color: white;
+	opacity: 0.5;
 	filter: blur(5px);
 	-webkit-backdrop-filter: blur(10px);
 	backdrop-filter: blur(10px);
+	z-index: -2;
+}
+.dropdown.is-open > .dropdown__drawer::after {
+	/* gradient overlay */
 	z-index: -1;
+	background-image: var(--gradient);
+	mask-image: linear-gradient(to bottom, black 10%, transparent 100%);
 }
 .dropdown.is-open .dropdown__toggle__arrow {
 	transform: rotate(180deg);
@@ -494,7 +544,7 @@ fieldset > * + * {
 	width: 100%;
 	padding: 0.3em 1rem;
 	border: 0;
-	border-radius: 2rem;
+	border-radius: 1.5rem;
 	color: white;
 	background-color: hsla(211, 40%, 35%, 0.85);
 	text-align: left;
@@ -511,7 +561,7 @@ fieldset > * + * {
 	margin-top: 1rem;
 }
 .url-option:focus {
-	border-radius: 2rem;
+	border-radius: 1.5rem;
 	box-shadow: 0 0 0 3px hsla(41, 85%, 50%, 0.4);
 }
 .url-option.is-active {
@@ -523,6 +573,12 @@ fieldset > * + * {
 }
 .url-option__url {
 	font-size: 0.8rem;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	display: block;
+	display: -webkit-box;
+	line-break: anywhere;
 }
 .url-option:disabled {
 	color: var(--gray-80);
@@ -534,6 +590,10 @@ fieldset > * + * {
 }
 .url-option.is-in:nth-child(3) {
 	transition-delay: 0.2s;
+}
+
+.action-buttons {
+	margin-block: 0.5em 0;
 }
 
 .footer {
@@ -614,6 +674,9 @@ fieldset > * + * {
 	margin-left: 0.2em;
 }
 
+.settings-form > :first-child {
+	margin-block-start: 1em;
+}
 .settings-form__description {
 	margin: 0;
 	color: var(--gray-40);
@@ -641,7 +704,7 @@ legend + .settings-form__description {
 	margin: 0 0.2em 0.2em;
 	padding-left: 0.2em;
 	border: 1px solid var(--gray-90);
-	border-radius: 0;
+	border-radius: 3px;
 }
 .reacji-tag > button {
 	margin-left: 0.2em;

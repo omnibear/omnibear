@@ -22,10 +22,8 @@ export default function Layout() {
         <ChangeViewTabs />
       </nav>
       <div className="l-main__full">
-        <div className="gradient-wrapper">
-          <Header />
-          <MainPane />
-        </div>
+        <Header />
+        <MainPane />
       </div>
       <Footer />
     </div>

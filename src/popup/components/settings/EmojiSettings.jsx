@@ -30,12 +30,13 @@ export default function EmojiSettings() {
       <div className="input-inline">
         <input
           type="text"
+          name="addReacji"
           value={value}
           onChange={(e) => {
             setValue(e.target.value);
           }}
           placeholder="Enter reaction emoji"
-          maxLength="15"
+          maxLength={15}
         />
         <button type="button" onClick={addReacji}>
           Add
