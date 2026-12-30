@@ -16,7 +16,7 @@ export default function SettingsForm() {
   return (
     <div className="container container--full">
       <h1 className="section-heading">Settings</h1>
-      <form className="settings-form">
+      <form className="settings-form container--scrollable">
         <div className="checkbox">
           <label>
             <input

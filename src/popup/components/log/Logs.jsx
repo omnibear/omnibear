@@ -21,7 +21,7 @@ export default function Logs() {
     <div className="container container--full">
       <h1 className="section-heading">Logs</h1>
       {logs.length ? (
-        <ul className="logs">
+        <ul className="logs container--scrollable">
           {logs.map((log, i) => (
             <LogItem key={i} log={log} />
           ))}
@@ -29,9 +29,10 @@ export default function Logs() {
       ) : (
         <p className="metadata">No logs found</p>
       )}
-      <p className="text-right">
+      <p className="action-buttons text-right">
         <button
           type="button"
+          className="button button-outline"
           onClick={() => {
             clearStoredLogs();
             setLogs([]);
